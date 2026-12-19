@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Yogeshwaran M, Cloud &amp; DevOps Intern</title>
+  <meta name="description" content="Explore Yogeshwaran M’s Cloud and DevOps portfolio from Salem, Tamil Nadu. Drive through three 3D worlds or read about AWS, Terraform, Docker, projects and hackathons.">
+  <meta name="theme-color" content="#0b1c22">
+  <meta property="og:title" content="Yogeshwaran M, Cloud &amp; DevOps Intern">
+  <meta property="og:description" content="A drivable 3D portfolio. AWS, infrastructure as code, automation and CI/CD.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffb52e'/%3E%3Cpath d='M7 8l9 10 9-10M16 18v7' fill='none' stroke='%232b2440' stroke-width='4.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body class="loading">
+  <canvas id="scene" aria-label="3D world you can drive around. The full resume is available as text from the menu."></canvas>
+
+  <div id="intro">
+    <svg id="loader" viewBox="0 0 120 120" aria-hidden="true">
+      <path pathLength="1" d="M60 60C78 42 92 26 60 14 28 26 42 42 60 60 78 78 94 92 106 60 94 28 78 42 60 60 42 78 28 94 60 106 92 94 78 78 60 60 42 42 26 28 14 60 26 92 42 78 60 60Z"/>
+      <g><circle cx="60" cy="34" r="3"/><circle cx="86" cy="60" r="3"/><circle cx="60" cy="86" r="3"/><circle cx="34" cy="60" r="3"/></g>
+    </svg>
+    <div id="start">
+      <h1><span lang="ta">வணக்கம்</span> I'm Yogeshwaran</h1>
+      <p>Cloud &amp; DevOps Intern · AWS, Terraform, Docker</p>
+      <div class="worlds" id="start-worlds" role="group" aria-label="Choose a map"></div>
+      <button class="btn big" id="start-btn">Start driving</button>
+      <button class="plain" data-do="resume">Read the resume instead</button>
+    </div>
+  </div>
+
+  <div id="hud">
+    <nav aria-label="Site">
+      <button class="hud-btn" data-do="menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="hud-btn" data-do="map" aria-label="Map"><svg viewBox="0 0 24 24"><path d="M12 21s6.5-6.2 6.5-11a6.5 6.5 0 0 0-13 0C5.500 14.800 12 21 12 21Z"/><circle cx="12" cy="10" r="2.200"/></svg></button>
+      <button class="hud-btn" data-do="garage" aria-label="Garage"><svg viewBox="0 0 24 24"><path d="M3 16v-3l2-1 2.500-4.500h7L18 12l3 1v3h-2M9 16h6M3 16h2"/><circle cx="7" cy="16.500" r="2"/><circle cx="17" cy="16.500" r="2"/></svg></button>
+      <button class="hud-btn" data-do="mute" aria-label="Turn sound off" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500Z"/><path class="waves" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
+    </nav>
+    <div id="hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> drive <kbd>Shift</kbd> boost <kbd>Space</kbd> jump</div>
+    <div id="place" aria-live="polite"></div>
+    <div id="race" hidden><span id="race-time"></span><span id="race-gate"></span><strong id="race-big"></strong></div>
+    <div id="toasts" aria-live="polite"></div>
+    <div id="hotspots"></div>
+    <div id="touch">
+      <div id="stick"><i></i></div>
+      <div class="pads"><button data-touch="jump">Jump</button><button data-touch="boost">Boost</button><button data-touch="brake">Brake</button><button data-touch="honk">Horn</button></div>
+    </div>
+  </div>
+
+  <aside id="panel" class="sheet" role="dialog" aria-modal="true" aria-label="Details" hidden>
+    <button class="close" data-do="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <div id="panel-body" class="scroll" tabindex="-1"></div>
+  </aside>
+  <aside id="menu" class="sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+    <button class="close" data-do="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <div id="menu-body" class="scroll"></div>
+  </aside>
+  <div id="map" role="dialog" aria-modal="true" aria-label="Map" hidden>
+    <div class="map-card">
+      <button class="close" data-do="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <h2>Where to?</h2>
+      <div class="worlds" id="map-worlds" role="group" aria-label="Maps"></div>
+      <div class="map-area"><canvas id="map-canvas"></canvas><div id="map-pins"></div><i id="map-car"></i></div>
+    </div>
+  </div>
+
+  <noscript>
+    <h1>Yogeshwaran M, Cloud &amp; DevOps Intern</h1>
+    <p>This portfolio needs JavaScript. The <a href="yogeshwaran-intern-resume.pdf">resume PDF</a> has everything.</p>
+  </noscript>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
